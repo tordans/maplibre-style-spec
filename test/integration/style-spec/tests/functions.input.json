@@ -959,6 +959,30 @@
           "line-join": [ "coalesce", ["feature-state", "myState"], "bevel"]
         }
     }, {
+        "id": "valid expression - feature-state is supported with circle-sort-key",
+        "type": "circle",
+        "source": "source",
+        "source-layer": "layer",
+        "layout": {
+          "circle-sort-key": ["case", ["boolean", ["feature-state", "hover"], false], 1, 0]
+        }
+    }, {
+        "id": "valid expression - feature-state is supported with fill-sort-key",
+        "type": "fill",
+        "source": "source",
+        "source-layer": "layer",
+        "layout": {
+          "fill-sort-key": ["case", ["boolean", ["feature-state", "selected"], false], 2, 0]
+        }
+    }, {
+        "id": "valid expression - feature-state is supported with line-sort-key",
+        "type": "line",
+        "source": "source",
+        "source-layer": "layer",
+        "layout": {
+          "line-sort-key": ["case", ["boolean", ["feature-state", "highlight"], false], 3, 0]
+        }
+    }, {
       "id": "invalid function - expression as stop value",
       "type": "line",
       "source": "source",

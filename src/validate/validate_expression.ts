@@ -11,6 +11,16 @@ import {
 
 import {Expression} from '../expression/expression';
 
+/**
+ * Layout properties that are allowed to use feature-state expressions.
+ * These properties require main-thread re-evaluation when feature state changes.
+ */
+export const LAYOUT_PROPERTIES_ALLOWING_FEATURE_STATE = [
+    'circle-sort-key',
+    'fill-sort-key',
+    'line-sort-key'
+] as const;
+
 export function validateExpression(options: any): Array<ValidationError> {
     const expression = (
         options.expressionContext === 'property' ? createPropertyExpression : createExpression
@@ -44,13 +54,17 @@ export function validateExpression(options: any): Array<ValidationError> {
         options.propertyType === 'layout' &&
         !isStateConstant(expressionObj)
     ) {
-        return [
-            new ValidationError(
-                options.key,
-                options.value,
-                '"feature-state" data expressions are not supported with layout properties.'
-            )
-        ];
+        // Allow feature-state for specific layout properties that support main-thread re-evaluation
+        const allowedProperties: readonly string[] = LAYOUT_PROPERTIES_ALLOWING_FEATURE_STATE;
+        if (!allowedProperties.includes(options.propertyKey)) {
+            return [
+                new ValidationError(
+                    options.key,
+                    options.value,
+                    '"feature-state" data expressions are not supported with layout properties.'
+                )
+            ];
+        }
     }
 
     if (options.expressionContext === 'filter' && !isStateConstant(expressionObj)) {
